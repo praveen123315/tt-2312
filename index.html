@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Tuk Tuk</title>
+<meta name="claude:search" content="A personal birthday surprise page for a long-distance partner. It opens like an envelope, tells a short story, shows a cake whose candles you tap to blow out, plays a soft music-box birthday tune, and shows a live together-since counter, a year-by-year photo story, a love letter, open-when notes, a playful lifetime marriage contract to sign and a travel bucket list of romantic places. Deep wine-red night design with blush and rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Caveat:wght@500;700&family=Mrs+Saint+Delafield&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#22060e;--bg2:#330c18;--ink:#fbe8ee;--soft:#e6b9c6;--rose:#ff5c86;--paper:#fff1f4;--pink:#7a1430}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px);font-style:italic}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:10px 0 0}
+.hand{font-family:Caveat,cursive}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4a1022,var(--bg) 70%);transition:opacity .9s,visibility .9s;padding:24px;text-align:center}
+#gate.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(340px,82vw);aspect-ratio:3/2;margin:28px auto 0;background:#f9d9e1;border-radius:8px;box-shadow:0 30px 60px #0008}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#efc2cf 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.6%,#f2c8d4 50%) right/50% 100% no-repeat;border-radius:8px}
+.env::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:#e9b3c2;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.seal{position:absolute;left:50%;top:58%;translate:-50% -50%;z-index:2;width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff7d9f,#c3123f);color:#fff;font:700 15px "Nunito Sans";box-shadow:0 6px 14px #0006,inset 0 -4px 8px #0004;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{scale:1}15%{scale:1.1}30%{scale:1}45%{scale:1.07}}
+#gate p{margin:6px 0;color:var(--soft)}
+#gate h1{font-size:clamp(36px,7vw,54px);font-style:italic}
+#gate{overflow-y:auto}
+.st{display:none;width:min(640px,100%)}.st.on{display:block;animation:fade .9s both}
+@keyframes fade{from{opacity:0;translate:0 14px}}
+.ln{font:italic 500 clamp(26px,4.6vw,38px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;opacity:0;transition:opacity 1.2s,translate 1.2s;translate:0 10px}
+.ln.on{opacity:1;translate:0 0}.ln b{color:var(--rose);font-weight:600}
+.gbtn{margin-top:22px;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:14px 28px;font-weight:800;min-height:48px}
+.ghost{background:transparent;border:1px solid #ffffff40;color:var(--soft);margin-left:8px}
+#cake{width:min(330px,80vw);height:auto;margin:6px auto 0;display:block;cursor:pointer;overflow:visible}
+#cake .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s infinite alternate ease-in-out;transition:opacity .5s}
+#cake .fl:nth-child(2n){animation-duration:.45s}
+#cake .glow{transition:opacity .6s}
+@keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.9,1.14) rotate(2deg)}}
+#cake .sm{opacity:0}
+#cake.out .fl,#cake.out .glow{opacity:0}
+#cake.out .sm{animation:rise 2.4s ease-out forwards}
+#cake.out .sm:nth-child(2n){animation-delay:.25s}
+@keyframes rise{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-70px) scale(2.2)}}
+#ctitle{font-size:clamp(34px,6.5vw,50px);font-style:italic}
+</style>
+<div id="gate" role="dialog" aria-label="Surprise">
+  <div class="st on" id="s1">
+    <h1>Tuk Tuk, tumhare liye kuch hai</h1>
+    <p>Mohar pe tap karo. Awaaz on rakhna.</p>
+    <div class="env"><button class="seal" id="open" aria-label="Envelope kholo">Kholo</button></div>
+  </div>
+  <div class="st" id="s2">
+    <p class="ln">Ek ladki thi, jo sadak paar nahi kar paati thi.</p>
+    <p class="ln">Aur ek ladka, jo us paar khada hans raha tha.</p>
+    <p class="ln">Doori aayi, aansu aaye, ladaiyan hui, apne bhi chhoote.</p>
+    <p class="ln">Par na usne haar maani, na usne.</p>
+    <p class="ln">Aaj us ladki ka <b>25th birthday</b> hai.</p>
+    <button class="gbtn" id="toCake">Aage</button>
+  </div>
+  <div class="st" id="s3">
+    <h1 id="ctitle">Aankhein band karo, wish maango</h1>
+    <p id="csub">Phir candles pe tap karke phoonk maaro</p>
+    <svg id="cake" viewBox="0 0 300 300" role="img" aria-label="Birthday cake, 25 likha hua, candles jal rahi hain">
+      <circle class="glow" cx="150" cy="62" r="46" fill="#ffb84d" opacity=".12"/>
+      <ellipse cx="150" cy="270" rx="132" ry="16" fill="#fff1f4"/>
+      <ellipse cx="150" cy="266" rx="112" ry="12" fill="#e8b4c2"/>
+      <rect x="44" y="172" width="212" height="94" rx="12" fill="#f4a3b8"/>
+      <rect x="44" y="230" width="212" height="36" rx="12" fill="#e98aa4"/>
+      <path d="M44 180 Q44 172 56 172 H244 Q256 172 256 180 V196 q-10 14 -18 0 q-9 18 -19 0 q-10 12 -19 0 q-9 20 -19 0 q-10 12 -19 0 q-9 16 -19 0 q-10 12 -19 0 q-9 18 -19 0 q-10 14 -19 0 q-9 12 -19 0 q-6 10 -12 0Z" fill="#fff6f8"/>
+      <text x="150" y="248" text-anchor="middle" font-family="Caveat,cursive" font-size="30" font-weight="700" fill="#b0103a">25 Tuk Tuk</text>
+      <rect x="82" y="116" width="136" height="60" rx="10" fill="#ff7ea0"/>
+      <path d="M82 124 Q82 116 92 116 H208 Q218 116 218 124 V134 q-8 12 -15 0 q-8 14 -16 0 q-8 10 -16 0 q-8 14 -16 0 q-8 10 -16 0 q-8 14 -16 0 q-8 10 -16 0 q-7 12 -13 0Z" fill="#fff6f8"/>
+      <g fill="#fff"><circle cx="100" cy="158" r="3"/><circle cx="128" cy="150" r="2.5" fill="#ffd84a"/><circle cx="160" cy="160" r="3"/><circle cx="190" cy="150" r="2.5" fill="#7fd3ff"/><circle cx="205" cy="164" r="2.5" fill="#ffd84a"/><circle cx="70" cy="214" r="3" fill="#ffd84a"/><circle cx="232" cy="210" r="3" fill="#7fd3ff"/></g>
+      <g>
+        <rect x="104" y="80" width="8" height="38" rx="3" fill="#fff"/><rect x="104" y="88" width="8" height="5" fill="#ff5c86"/><rect x="104" y="102" width="8" height="5" fill="#ff5c86"/>
+        <rect x="126" y="74" width="8" height="44" rx="3" fill="#fff"/><rect x="126" y="84" width="8" height="5" fill="#7fd3ff"/><rect x="126" y="100" width="8" height="5" fill="#7fd3ff"/>
+        <rect x="146" y="70" width="8" height="48" rx="3" fill="#fff"/><rect x="146" y="80" width="8" height="5" fill="#ff5c86"/><rect x="146" y="98" width="8" height="5" fill="#ff5c86"/>
+        <rect x="166" y="74" width="8" height="44" rx="3" fill="#fff"/><rect x="166" y="84" width="8" height="5" fill="#ffd84a"/><rect x="166" y="100" width="8" height="5" fill="#ffd84a"/>
+        <rect x="188" y="80" width="8" height="38" rx="3" fill="#fff"/><rect x="188" y="88" width="8" height="5" fill="#ff5c86"/><rect x="188" y="102" width="8" height="5" fill="#ff5c86"/>
+      </g>
+      <g>
+        <path class="fl" d="M108 80 c-7 -8 -3 -18 0 -24 c3 6 7 16 0 24z" fill="#ffb238"/>
+        <path class="fl" d="M130 74 c-7 -8 -3 -18 0 -24 c3 6 7 16 0 24z" fill="#ffb238"/>
+        <path class="fl" d="M150 70 c-7 -8 -3 -18 0 -24 c3 6 7 16 0 24z" fill="#ffb238"/>
+        <path class="fl" d="M170 74 c-7 -8 -3 -18 0 -24 c3 6 7 16 0 24z" fill="#ffb238"/>
+        <path class="fl" d="M192 80 c-7 -8 -3 -18 0 -24 c3 6 7 16 0 24z" fill="#ffb238"/>
+      </g>
+      <g fill="#ffffff">
+        <circle class="sm" cx="108" cy="70" r="5"/><circle class="sm" cx="130" cy="64" r="5"/><circle class="sm" cx="150" cy="60" r="5"/><circle class="sm" cx="170" cy="64" r="5"/><circle class="sm" cx="192" cy="70" r="5"/>
+      </g>
+    </svg>
+    <button class="gbtn" id="blow">Phoonk maaro</button>
+    <button class="gbtn" id="enter" hidden>Ab apna gift dekho</button>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;min-height:92vh}
+.hero .kick{font:600 22px Caveat,cursive;color:var(--rose);font-size:26px}
+.hero h1{font-size:clamp(46px,8vw,96px);font-style:italic;margin-top:6px}
+.hero h1 b{display:block;font-style:normal;font-weight:600;color:var(--rose)}
+.age{display:flex;align-items:baseline;gap:14px;margin-top:22px;flex-wrap:wrap}
+.age strong{font:600 clamp(70px,12vw,130px)/.9 "Cormorant Garamond",serif;color:var(--paper)}
+.age span{color:var(--soft);max-width:22ch}
+.frame{position:relative;justify-self:center;width:min(100%,420px)}
+.frame img{width:100%;aspect-ratio:3/4.3;object-fit:cover;border-radius:220px 220px 18px 18px;border:6px solid var(--paper);box-shadow:0 30px 70px #000a}
+.frame .tag{position:absolute;left:-14px;bottom:28px;background:var(--paper);color:var(--pink);font:700 26px Caveat,cursive;padding:4px 16px;border-radius:6px;rotate:-6deg;box-shadow:0 8px 20px #0006}
+.count{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 26px}
+.count div{display:grid}
+.count b{font:600 clamp(34px,5vw,50px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.count small{color:var(--soft);font-size:14px}
+nav.scroll{display:flex;gap:8px;margin-top:30px;overflow-x:auto;padding-bottom:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid #ffffff33;padding:8px 16px;border-radius:99px;font-size:15px}
+nav a:hover{background:#ffffff14}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.frame{order:-1;width:min(64%,270px)}}
+</style>
+<header class="band">
+  <div class="in hero">
+    <div>
+      <div class="kick">23 December</div>
+      <h1>Happy Birthday,<b>Ankita</b></h1>
+      <div class="age"><strong>25</strong><span>saal ki ho gayi meri 4 feet ki gitthi. Aur aaj bhi duniya ki sabse pyaari.</span></div>
+      <div class="count" aria-live="off">
+        <div><b id="cd">2,516</b><small>din saath</small></div>
+        <div><b id="ch">–</b><small>ghante</small></div>
+        <div><b id="cm">–</b><small>minute</small></div>
+        <div><b id="cs">–</b><small>second</small></div>
+      </div>
+      <p class="lead">2 February 2020 se ginti chal rahi hai, aur kabhi rukegi nahi.</p>
+      <nav class="scroll" aria-label="Sections">
+        <a href="#kahani">Humari kahani</a><a href="#tum">Kyun tum</a><a href="#letter">Letter</a><a href="#jab">Jab bhi zarurat ho</a><a href="#contract">2028 contract</a><a href="#ghoomna">Ghoomne chalein</a><a href="#milna">Agli mulaqat</a>
+      </nav>
+    </div>
+    <figure class="frame" style="margin:0">
+      <img src="photos/p39_2026.jpg" alt="Hum dono, haath mein haath" width="562" height="1000">
+      <figcaption class="tag">Tuk Tuk &amp; me</figcaption>
+    </figure>
+  </div>
+</header>
+
+<style>
+#kahani{background:var(--bg2)}
+.ch{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,48px);padding-block:36px;border-top:1px solid #ffffff1c}
+.ch:first-of-type{border-top:0}
+.yr{font:600 clamp(56px,8vw,88px)/.9 "Cormorant Garamond",serif;color:var(--rose)}
+.ch h3{font-size:30px;font-style:italic;margin:10px 0 8px}
+.ch p{margin:0 0 10px;color:var(--soft)}
+.ch.quiet .yr{color:#ffffff40}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:start;padding:0;border:0;background:none;border-radius:14px;overflow:hidden}
+.strip img{height:clamp(220px,40vw,340px);width:auto;object-fit:cover;transition:scale .4s}
+.strip button:hover img{scale:1.04}
+.arw{display:flex;gap:8px;margin-top:10px}
+.arw button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:var(--ink);font-size:20px}
+.empty{display:grid;place-items:center;min-height:220px;border:2px dashed #ffffff2a;border-radius:16px;padding:24px;text-align:center;color:var(--soft);font:500 26px/1.3 Caveat,cursive}
+@media(max-width:760px){.ch{grid-template-columns:1fr}}
+</style>
+<section id="kahani" class="band">
+  <div class="in">
+    <h2>Humari kahani, saal dar saal</h2>
+    <p class="lead">Ek sadak ke do kinaaron se shuru hui thi. Photo pe tap karoge toh badi dikhegi.</p>
+
+    <div class="ch">
+      <div><div class="yr">2020</div><h3>Shuruaat</h3>
+        <p>2 February. Tum sadak ke us paar, main is paar. Tumse road cross hi nahi ho rahi thi, aur main khada hans raha tha.</p>
+        <p>Phir nibba-nibbi wale din. Bike se gire bhi, aur dard se zyada hansi aayi.</p>
+        <p>Aur 4 December ko mummy ne baat karte pakad liya. Sab ek jhatke mein ruk gaya.</p></div>
+      <div><div class="strip" tabindex="0" aria-label="2020 ki photos"><button aria-label="Photo badi karo"><img src="photos/p01_2020.jpg" alt="2020 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p02_2020.jpg" alt="2020 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p03_2020.jpg" alt="2020 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p04_2020.jpg" alt="2020 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p05_2020.jpg" alt="2020 ki yaad" width="1000" height="750" loading="lazy"></button></div><div class="arw"><button aria-label="Pichhli">&larr;</button><button aria-label="Agli">&rarr;</button></div></div>
+    </div>
+
+    <div class="ch quiet">
+      <div><div class="yr">2021</div><h3>Doori</h3>
+        <p>Baat band ho gayi, aur breakup ho gaya. Poora saal doori mein nikla.</p></div>
+      <div><div class="empty">Is saal ki ek bhi photo nahi hai.<br>Bas tumhari yaad thi, har din.</div></div>
+    </div>
+
+    <div class="ch">
+      <div><div class="yr">2022</div><h3>Wapas, aur sabse mushkil saal</h3>
+        <p>Breakup ke baad pehli mulaqat. Aadha-aadha dil phir se jud gaya.</p>
+        <p>Hum paas aa hi rahe the ki mummy humesha ke liye chali gayi. Us din se main apni betu ki mumma ban gaya.</p>
+        <p>Hum itne paas nahi the. Trust dheere-dheere bana. Is dauraan tumse kai galtiyan bhi hui, par maine tumhara haath nahi chhoda.</p></div>
+      <div><div class="strip" tabindex="0" aria-label="2022 ki photos"><button aria-label="Photo badi karo"><img src="photos/p06_2022.jpg" alt="Aadha-aadha dil wala locket" width="450" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p07_2022.jpg" alt="2022 ki yaad" width="451" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p08_2022.jpg" alt="2022 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p09_2022.jpg" alt="2022 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p10_2022.jpg" alt="2022 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p11_2022.jpg" alt="2022 ki yaad" width="451" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p12_2022.jpg" alt="2022 ki yaad" width="451" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p13_2022.jpg" alt="2022 ki yaad" width="451" height="1000" loading="lazy"></button></div><div class="arw"><button aria-label="Pichhli">&larr;</button><button aria-label="Agli">&rarr;</button></div></div>
+    </div>
+
+    <div class="ch">
+      <div><div class="yr">2023</div><h3>Sach mein baatein</h3>
+        <p>Is saal sab theek hone laga. Humne sach mein, dil se baat karna shuru kiya.</p>
+        <p>Pehli baar laga ki hum ek team hain.</p></div>
+      <div><div class="strip" tabindex="0" aria-label="2023 ki photos"><button aria-label="Photo badi karo"><img src="photos/p14_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p15_2023.jpg" alt="2023 ki yaad" width="450" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p16_2023.jpg" alt="2023 ki yaad" width="1000" height="563" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p17_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p18_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p19_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p20_2023.jpg" alt="2023 ki yaad" width="1000" height="563" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p21_2023.jpg" alt="2023 ki yaad" width="1000" height="563" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p22_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p23_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p24_2023.jpg" alt="2023 ki yaad" width="562" height="1000" loading="lazy"></button></div><div class="arw"><button aria-label="Pichhli">&larr;</button><button aria-label="Agli">&rarr;</button></div></div>
+    </div>
+
+    <div class="ch quiet">
+      <div><div class="yr">2024</div><h3>Ladaiyan aur nazdeekiyan</h3>
+        <p>Bahut lade. Tumhare birthday pe bhi lade. Bahut kuch hua is saal.</p>
+        <p>Aur August mein hum pehli baar ek doosre ke itne kareeb aaye, jitna pehle kabhi nahi the.</p></div>
+      <div><div class="empty">Is saal ki tasveerein phone mein nahi,<br>dil mein hain.</div></div>
+    </div>
+
+    <div class="ch">
+      <div><div class="yr">2025</div><h3>Ab koi chhupana nahi</h3>
+        <p>Saal achha guzra. Wahi hansi, wahi pagalpan.</p>
+        <p>Aur October mein sab log humare baare mein jaan gaye.</p></div>
+      <div><div class="strip" tabindex="0" aria-label="2025 ki photos"><button aria-label="Photo badi karo"><img src="photos/p26_2025.jpg" alt="2025 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p27_2025.jpg" alt="2025 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p28_2025.jpg" alt="2025 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p29_2025.jpg" alt="2025 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p30_2025.jpg" alt="2025 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p31_2025.jpg" alt="2025 ki yaad" width="750" height="1000" loading="lazy"></button></div><div class="arw"><button aria-label="Pichhli">&larr;</button><button aria-label="Agli">&rarr;</button></div></div>
+    </div>
+
+    <div class="ch">
+      <div><div class="yr">2026</div><h3>Ab tak</h3>
+        <p>Bahut kuch hua is saal. Bahut kuch toota. Phir bhi hum saath hain.</p>
+        <p>Na tumne haar maani, na maine.</p>
+        <p class="hand" style="font-size:30px;color:var(--ink)">Thank you for having me, bacha.</p></div>
+      <div><div class="strip" tabindex="0" aria-label="2026 ki photos"><button aria-label="Photo badi karo"><img src="photos/p32_2026.jpg" alt="2026 ki yaad" width="1000" height="563" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p33_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p34_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p36_2026.jpg" alt="2026 ki yaad" width="1000" height="563" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p37_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p38_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p39_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p40_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p41_2026.jpg" alt="2026 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p42_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p44_2026.jpg" alt="2026 ki yaad" width="562" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p47_2026.jpg" alt="2026 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p48_2026.jpg" alt="2026 ki yaad" width="750" height="1000" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p49_2026.jpg" alt="2026 ki yaad" width="1000" height="750" loading="lazy"></button><button aria-label="Photo badi karo"><img src="photos/p50_2026.jpg" alt="2026 ki yaad" width="1000" height="750" loading="lazy"></button></div><div class="arw"><button aria-label="Pichhli">&larr;</button><button aria-label="Agli">&rarr;</button></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:22px 22px 24px}
+.card b{display:block;font:600 40px/1 "Cormorant Garamond",serif;color:var(--rose);margin-bottom:8px}
+.card p{margin:0}
+</style>
+<section id="tum" class="band">
+  <div class="in">
+    <h2>Kyunki tum, tum ho</h2>
+    <p class="lead">Kuch wajah jo shayad maine kabhi theek se boli nahi.</p>
+    <div class="cards">
+      <div class="card"><b>1</b><p>Tum mujhse jitna pyaar karti ho, utna kisi ne kabhi nahi kiya.</p></div>
+      <div class="card"><b>2</b><p>4 feet ki gitthi. Chhoti si, par meri poori duniya.</p></div>
+      <div class="card"><b>3</b><p>Main kisi aur ki tareef karun aur tum turant chidh jao. Woh jealousy sabse cute hai.</p></div>
+      <div class="card"><b>4</b><p>Tum mujh pe obsessed ho. Aur sach bataun, main bhi tum pe.</p></div>
+      <div class="card"><b>5</b><p>Tumne apne andar itna kuch badla hai. Main sab dekhta hoon, aur proud feel karta hoon.</p></div>
+      <div class="card"><b>6</b><p>Sab kuch hone ke baad bhi tum wapas aayi. Yahi sabse badi baat hai.</p></div>
+      <div class="card"><b>7</b><p>Saal mein kam milte hain, par jab milte hain toh woh din saal ka best din hota hai.</p></div>
+      <div class="card"><b>8</b><p>Har photo mein tumhari woh smile. Bas usi ke liye jeeta hoon.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#letter{background:var(--paper);color:#3a0a18}
+.note{max-width:720px;margin:0 auto;font:500 clamp(23px,2.6vw,27px)/1.45 Caveat,cursive}
+.note h2{color:var(--pink);margin-bottom:18px}
+.note p{margin:0 0 16px}
+.note .sign{text-align:right;font-size:32px;color:var(--pink)}
+</style>
+<section id="letter" class="band">
+  <div class="note">
+    <h2>Meri Tuk Tuk,</h2>
+    <p>Aaj tum 25 saal ki ho gayi. Mujhe aaj bhi 2 February 2020 yaad hai. Tum sadak ke us paar khadi thi aur tumse road cross nahi ho rahi thi. Main is paar khada hans raha tha. Us din nahi pata tha ki wahi ladki meri poori zindagi ban jaayegi.</p>
+    <p>Humari kahani kabhi aasaan nahi rahi. December 2020 mein sab ruk gaya, aur 2021 poora doori mein nikal gaya. 2022 mein hum phir paas aaye, aur tabhi mummy humesha ke liye chali gayi. Us din maine khud se ek waada kiya ki ab main hi tumhari mumma banunga. Tumhe kabhi akela nahi chhodunga, betu.</p>
+    <p>Trust ek din mein nahi bana. Dheere-dheere bana. Tumse galtiyan bhi hui, aansu bhi aaye, par maine tumhara haath nahi chhoda. 2023 mein hum sach mein ek doosre se baat karna seekhe. 2024 mein bahut lade, tumhare birthday pe bhi. Par usi saal hum itne kareeb aaye jitna pehle kabhi nahi the.</p>
+    <p>2025 mein sab ko humare baare mein pata chal gaya. Aur 2026 mein bahut kuch hua, bahut kuch toota. Par hum nahi toote. Na tumne haar maani, na maine. Yahi humari sabse badi jeet hai.</p>
+    <p>Tumne in saalon mein khud ko itna badla hai, itna sambhala hai. Mujhe tum pe bahut proud hai. Aur haan, jab main kisi aur ki tareef karta hoon aur tum chidh jaati ho, mujhe woh sabse pyaara lagta hai.</p>
+    <p>Thank you for having me, bacha. Mujhe chunne ke liye, mujhe jhelne ke liye, aur har baar wapas aane ke liye.</p>
+    <p>Happy Birthday, meri 4 feet ki gitthi. Ab zindagi ki har sadak hum saath paar karenge. Haath pakad ke.</p>
+    <p class="sign">Hamesha tumhara,<br>Praveen</p>
+  </div>
+</section>
+
+<style>
+.ow{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:30px}
+.ow details{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:0 20px}
+.ow summary{cursor:pointer;list-style:none;padding:18px 0;font:600 26px/1.2 "Cormorant Garamond",serif;font-style:italic;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ow summary::-webkit-details-marker{display:none}
+.ow summary::after{content:"+";font:400 26px "Nunito Sans";color:var(--rose)}
+.ow details[open] summary::after{content:"\2212"}
+.ow details[open]{background:var(--paper);color:#3a0a18}
+.ow details p{margin:0 0 20px;font:500 23px/1.4 Caveat,cursive}
+</style>
+<section id="jab" class="band">
+  <div class="in">
+    <h2>Jab bhi zarurat ho, yeh kholna</h2>
+    <p class="lead">Long distance mein main har waqt paas nahi ho sakta. Isliye kuch chitthiyan yahan rakh di hain.</p>
+    <div class="ow">
+      <details><summary>Jab meri yaad aaye</summary><p>Aankhein band karo aur woh sadak yaad karo. Main ab bhi us paar khada hoon, tumhara intezaar karte hue. Ab phone uthao aur mujhe call karo. Raat ke 3 baje bhi chalega.</p></details>
+      <details><summary>Jab hum lad lein</summary><p>Yaad hai, 2024 mein tumhare birthday pe bhi lade the. Aur dekho, aaj bhi saath hain. Koi ladai humse badi nahi hai. Gussa thoda kam karo, main pehle sorry bol dunga. Promise.</p></details>
+      <details><summary>Jab mummy ki yaad aaye</summary><p>Jab dil bhaari ho aur mummy bahut yaad aayen, toh yaad rakhna, tum akeli nahi ho. Main hoon, betu. Hamesha. Ro lena, main sun raha hoon.</p></details>
+      <details><summary>Jab khud pe shak ho</summary><p>Tumne in saalon mein khud ko itna badla hai. Itni mushkilon ke baad bhi tum muskurati ho. Tum strong ho, tum pyaari ho, aur tum meri ho.</p></details>
+      <details><summary>Jab neend na aaye</summary><p>Socho hum Manali mein hain. Bahar barf gir rahi hai, kambal mein garam chai hai, aur tum mere kandhe pe sir rakh ke so rahi ho. Bas. Ab so jao. Good night, Tuk Tuk.</p></details>
+      <details><summary>Jab lage ki doori bahut hai</summary><p>Har mulaqat ke beech ka intezaar humari kahani ka hissa hai. 2028 ke baad yeh intezaar khatam. Tab roz subah sabse pehle tumhara chehra dikhega.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+#contract{background:var(--bg2)}
+.deed{position:relative;overflow:hidden;max-width:820px;margin:30px auto 0;background:var(--paper);color:#3a0a18;border-radius:6px;padding:clamp(24px,5vw,56px);box-shadow:0 30px 70px #0009;outline:2px solid #e6a3b4;outline-offset:-14px}
+.deed h3{font-size:clamp(30px,4.4vw,44px);text-align:center;color:var(--pink)}
+.deed .sub{text-align:center;margin:6px 0 24px;font-size:15px;color:#7a4453}
+.deed ol{margin:0;padding-left:1.3em}
+.deed li{margin-bottom:12px;padding-left:4px}
+.deed li b{color:var(--pink)}
+.sp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:-6px -6px 26px;padding:14px;border:2px solid #9cc29a;border-radius:4px;color:#2f5a35;
+ background:repeating-radial-gradient(circle at 0 0,#cfe4cc 0 1.5px,transparent 1.5px 7px),repeating-radial-gradient(circle at 100% 100%,#f2cbd5 0 1.5px,transparent 1.5px 7px),#eef6ea}
+.sp svg{width:clamp(58px,11vw,84px);height:auto}
+.spm{text-align:center;display:grid;gap:2px}
+.spm b{font:700 clamp(20px,3.6vw,30px)/1.1 "Cormorant Garamond",serif;color:#7a1430}
+.spm span{font-size:13px;color:#2f5a35}
+.spm .no{font:600 13px "Nunito Sans";color:#a0123c}
+.val{display:grid;place-items:center;width:clamp(64px,12vw,86px);aspect-ratio:1;border-radius:50%;border:3px double #2f5a35;background:#fff8;text-align:center;line-height:1}
+.val b{font:700 clamp(22px,4vw,30px) "Cormorant Garamond",serif;color:#7a1430}
+.val small{font-size:11px}
+.signs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.signs>div{position:relative;border-top:1.5px solid #3a0a1888;padding-top:6px;font-size:14px;color:#7a4453}
+.sig{display:block;width:min(100%,250px);height:70px;margin-bottom:-4px;overflow:visible}
+.sig text{font-family:"Mrs Saint Delafield","Caveat",cursive;font-size:50px;fill:#1d3a8a}
+.sig path{fill:none;stroke:#1d3a8a;stroke-width:1.6;stroke-linecap:round}
+.deed.seen .sig.pv{animation:write 2.6s ease-in-out .3s both}
+.sig.her{visibility:hidden}.sig.her.on{visibility:visible;animation:write 2s ease-in-out both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+.rs{position:absolute;right:0;top:-38px;width:96px;height:96px;rotate:-14deg;opacity:.78;pointer-events:none}
+@media(max-width:520px){.sp{grid-template-columns:auto minmax(0,1fr)}.val{display:none}}
+#agree{margin-top:26px;display:block;margin-inline:auto;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:14px 28px;font-weight:800;min-height:48px}
+.stamp{position:absolute;right:clamp(14px,6vw,60px);bottom:clamp(96px,12vw,120px);border:4px double #c3123f;color:#c3123f;border-radius:10px;padding:6px 14px;font:800 18px/1.2 "Nunito Sans";text-align:center;rotate:-12deg;opacity:0;scale:1.3;transition:.5s;background:#fff1f4d9}
+.stamp.on{opacity:.9;scale:1}
+@media(max-width:520px){.signs{grid-template-columns:1fr}}
+</style>
+<section id="contract" class="band">
+  <div class="in">
+    <h2>Zindagi bhar ka contract</h2>
+    <p class="lead">Padh lo dhyan se. Sign karna zaroori hai, aur cancel karne ka koi option nahi hai.</p>
+    <div class="deed">
+      <div class="sp">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="none" stroke="#2f5a35" stroke-width="1.2">
+            <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="2 3"/>
+            <g id="pet"><ellipse cx="50" cy="22" rx="7" ry="15"/></g>
+            <use href="#pet" transform="rotate(30 50 50)"/><use href="#pet" transform="rotate(60 50 50)"/><use href="#pet" transform="rotate(90 50 50)"/><use href="#pet" transform="rotate(120 50 50)"/><use href="#pet" transform="rotate(150 50 50)"/><use href="#pet" transform="rotate(180 50 50)"/><use href="#pet" transform="rotate(210 50 50)"/><use href="#pet" transform="rotate(240 50 50)"/><use href="#pet" transform="rotate(270 50 50)"/><use href="#pet" transform="rotate(300 50 50)"/><use href="#pet" transform="rotate(330 50 50)"/>
+          </g>
+          <circle cx="50" cy="50" r="17" fill="#eef6ea" stroke="#2f5a35"/>
+          <path d="M50 60 C40 52 38 46 42 42 C45 39 49 40 50 44 C51 40 55 39 58 42 C62 46 60 52 50 60Z" fill="#c3123f"/>
+        </svg>
+        <div class="spm"><b>Pyaar Non-Judicial</b><span>Dil ki Adalat · Zindagi bhar ke liye</span><span class="no">Stamp No. TT-02022020-2028</span></div>
+        <div class="val"><small>Keemat</small><b>&#8377;&#8734;</b><small>Anmol</small></div>
+      </div>
+      <h3>Shaadi Agreement · 2028</h3>
+      <p class="sub">Praveen Yadav aur Ankita Singh (Tuk Tuk) ke beech, 23 December 2026 ko likha gaya</p>
+      <ol>
+        <li><b>Shaadi:</b> 2028 mein. Pakka. Koi bahana nahi chalega.</li>
+        <li><b>Pyaar:</b> roz, bina limit ke, aur bina expiry date ke.</li>
+        <li><b>Sadak clause:</b> zindagi ki har sadak Praveen haath pakad ke paar karwayega.</li>
+        <li><b>Tareef clause:</b> Praveen kisi aur ki tareef karega toh Tuk Tuk ko gussa hone ka poora haq hai. Aur Praveen ka farz hai ki manaye, chahe jitna time lage.</li>
+        <li><b>Ladai:</b> ek raat se zyada nahi chalegi. Sone se pehle sorry, aur ek hug.</li>
+        <li><b>Ghoomna:</b> har saal kam se kam do trips, sirf hum dono. List neeche hai.</li>
+        <li><b>Romance:</b> date nights, lambi baatein, cuddles, kisses, aur woh sab jo sirf hum dono jaante hain. Unlimited, bina kisi shart ke.</li>
+        <li><b>Betu clause:</b> tumhari har khushi, har aansu, har zarurat ab meri zimmedaari hai. Main hoon na, hamesha.</li>
+        <li><b>Haar na maanne ka clause:</b> kuch bhi ho jaaye, na tum haar maanogi, na main. Jaise ab tak nahi maani.</li>
+        <li><b>Validity:</b> poori zindagi. Iske baad agla janam bhi isi contract mein shaamil hai.</li>
+      </ol>
+      <div class="signs">
+        <div>
+          <svg class="sig pv" viewBox="0 0 250 70" role="img" aria-label="Praveen Yadav ka sign"><text x="4" y="48">Praveen Yadav</text><path d="M6 58 C70 66 150 60 240 44 M200 52 l30 -14"/></svg>
+          Praveen Yadav · signed, 23.12.2026
+          <svg class="rs" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+            <g fill="none" stroke="#5b3aa0"><circle cx="60" cy="60" r="56" stroke-width="3"/><circle cx="60" cy="60" r="34" stroke-width="1.5"/></g>
+            <text font-family="Nunito Sans,sans-serif" font-size="11.5" font-weight="800" fill="#5b3aa0"><textPath href="#ring">DIL KI ADALAT &#9733; LIFETIME VALID &#9733; NO REFUND &#9733;</textPath></text>
+            <path d="M60 72 C49 63 46 57 51 52 C54 49 58 50 60 54 C62 50 66 49 69 52 C74 57 71 63 60 72Z" fill="#5b3aa0"/>
+          </svg>
+        </div>
+        <div>
+          <svg class="sig her" id="hersign" viewBox="0 0 250 70" role="img" aria-label="Tuk Tuk ka sign"><text x="4" y="48">Ankita</text><path d="M6 58 C60 64 120 60 170 50"/></svg>
+          Ankita Singh (Tuk Tuk)
+        </div>
+      </div>
+      <button id="agree">Haan, main agree karti hoon</button>
+      <div class="stamp" id="stamp">APPROVED<br>FOR LIFE</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:30px}
+.pl{position:relative;border-radius:18px;padding:22px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.pl::before{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:#ffffff22}
+.pl h3{font-size:32px;font-style:italic}
+.pl .when{font-size:14px;opacity:.85;margin:2px 0 8px}
+.pl p{margin:0;font-size:16px}
+.pick{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;border:2px solid #fff9;background:#0003;color:#fff;font-size:22px;line-height:1}
+.pick[aria-pressed=true]{background:#fff;color:var(--rose);border-color:#fff}
+.tally{margin-top:20px;font:500 26px Caveat,cursive;color:var(--soft)}
+</style>
+<section id="ghoomna" class="band">
+  <div class="in">
+    <h2>Saath mein ghoomna hai, poora India</h2>
+    <p class="lead">Jahan jahan pakka chalna hai, wahan dil pe tap karo. Phir screenshot leke Praveen ko bhej dena.</p>
+    <div class="places" id="places"></div>
+    <div class="tally" id="tally">Abhi tak 0 jagah pakki hui hain.</div>
+  </div>
+</section>
+
+<style>
+#milna{background:var(--rose);color:#fff;text-align:center}
+#milna h2{font-size:clamp(44px,8vw,92px);font-style:normal}
+#milna p{max-width:56ch;margin:14px auto 0;font-size:18px}
+.big{font:600 clamp(26px,4vw,36px) "Cormorant Garamond",serif;font-style:italic;margin-top:6px}
+.again{margin-top:28px;background:#fff;color:var(--pink);border:0;border-radius:99px;padding:14px 26px;font-weight:800;min-height:48px}
+footer{text-align:center;padding:40px 18px 60px;color:var(--soft);font:500 28px Caveat,cursive}
+#mus{position:fixed;right:16px;bottom:16px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);color:var(--pink);font-size:22px;box-shadow:0 8px 24px #0008}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog::backdrop{background:#120207e6}
+dialog img{max-height:86vh;width:auto;border-radius:12px;margin:auto}
+dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px}
+</style>
+<section id="milna" class="band">
+  <div class="in">
+    <div class="big">Agli mulaqat</div>
+    <h2>January 2027</h2>
+    <p>Date abhi fix nahi hui, par dil ne ginti shuru kar di hai. Aur 2028 ke baad yeh section hi hata denge, kyunki tab milne ki zaroorat nahi padegi. Tab hum saath rahenge.</p>
+    <button class="again" id="again">Ek baar aur dil barsao</button>
+  </div>
+</section>
+<footer>Happy Birthday, meri 4 feet ki gitthi. Tumhara, Praveen</footer>
+
+<button id="mus" aria-label="Music band karo" title="Music">&#9835;</button>
+<dialog id="lb"><button id="lbx" aria-label="Band karo">&times;</button><img id="lbi" alt=""></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let store=null;try{store=localStorage;store.getItem('x')}catch(e){store=null}
+const get=(k,d)=>{try{return JSON.parse(store?.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{store?.setItem(k,JSON.stringify(v))}catch(e){}};
+
+// counter since 2 Feb 2020
+const start=new Date(2020,1,2);
+const tick=()=>{const s=Math.floor((Date.now()-start)/1000);
+  $('cd').textContent=Math.floor(s/86400).toLocaleString('en-IN');
+  $('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);$('cs').textContent=s%60;};
+tick();setInterval(tick,1000);
+
+// hearts
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],running=false;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};
+size();addEventListener('resize',size);
+const heart=(x,y,r,c,a)=>{cx.save();cx.translate(x,y);cx.rotate(a);cx.fillStyle=c;cx.beginPath();cx.moveTo(0,r*.35);
+  cx.bezierCurveTo(-r,-r*.4,-r*.45,-r*1.1,0,-r*.45);cx.bezierCurveTo(r*.45,-r*1.1,r,-r*.4,0,r*.35);cx.fill();cx.restore()};
+const cols=['#ff5c86','#ff8fab','#ffd1dc','#e8335f','#fff'];
+const burst=n=>{if(still)return;const d=devicePixelRatio;
+  for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20*d-Math.random()*cv.height*.6,v:(1+Math.random()*2.2)*d,r:(7+Math.random()*12)*d,a:Math.random()*6,w:(Math.random()-.5)*.04,c:cols[i%cols.length],s:Math.random()*6});
+  if(!running){running=true;requestAnimationFrame(loop)}};
+const loop=t=>{cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.y<cv.height+40);
+  for(const p of parts){p.y+=p.v;p.a+=p.w;p.x+=Math.sin(t/600+p.s)*.8;heart(p.x,p.y,p.r,p.c,p.a)}
+  if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}};
+
+// music box happy birthday
+let ac=null,playing=false,timer=null;
+const N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+const song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+const note=(f,t,d)=>{for(const [m,g] of [[1,.16],[2,.05],[4,.015]]){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f*m;
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.0005,t+d+.9);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+1)}};
+const play=()=>{if(!playing)return;let t=ac.currentTime+.1,b=.5;for(const [n,l] of song){note(N[n],t,l*b);t+=l*b}
+  timer=setTimeout(play,(t-ac.currentTime+2.5)*1000)};
+const music=on=>{try{if(on){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();if(!playing){playing=true;play()}}
+  else{playing=false;clearTimeout(timer);ac?.suspend()}}catch(e){}
+  $('mus').setAttribute('aria-label',on?'Music band karo':'Music chalao');$('mus').style.opacity=on?1:.55};
+$('mus').addEventListener('click',()=>music(!playing));
+$('mus').style.opacity=.55;
+
+const go=id=>document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.id===id));
+let auto=null;
+const toCake=()=>{clearTimeout(auto);go('s3')};
+$('open').addEventListener('click',()=>{music(true);burst(60);go('s2');
+  const ls=[...document.querySelectorAll('#s2 .ln')];
+  ls.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),still?0:500+i*2300));
+  auto=setTimeout(toCake,still?60000:500+ls.length*2300+2500)});
+$('toCake').addEventListener('click',toCake);
+let blown=false;
+const blow=()=>{if(blown)return;blown=true;$('cake').classList.add('out');burst(200);
+  $('ctitle').textContent='Happy Birthday, Tuk Tuk!';$('csub').textContent='Tumhari wish poori hogi. Promise.';
+  $('blow').hidden=true;$('enter').hidden=false;$('enter').focus()};
+$('blow').addEventListener('click',blow);$('cake').addEventListener('click',blow);
+$('enter').addEventListener('click',()=>{$('gate').classList.add('gone');burst(120)});
+
+// photo strips + lightbox
+for(const s of document.querySelectorAll('.strip')){
+  const w=s.nextElementSibling;if(!w)continue;
+  const [p,n]=w.querySelectorAll('button');
+  p.addEventListener('click',()=>s.scrollBy({left:-s.clientWidth*.8,behavior:'smooth'}));
+  n.addEventListener('click',()=>s.scrollBy({left:s.clientWidth*.8,behavior:'smooth'}));
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowRight')n.click();if(e.key==='ArrowLeft')p.click()});
+}
+const lb=$('lb');
+document.querySelectorAll('.strip button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');$('lbi').src=i.src;$('lbi').alt=i.alt;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+$('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+// contract
+const signed=()=>{$('hersign').classList.add('on');$('stamp').classList.add('on');$('agree').textContent='Sign ho gaya. Ab koi wapsi nahi.';$('agree').disabled=true};
+if(get('tt-agree',false))signed();
+$('agree').addEventListener('click',()=>{put('tt-agree',true);signed();burst(90)});
+
+// places
+const P=[
+ ['Udaipur','Oct se Mar','Lake Pichola pe sunset boat ride, phir rooftop pe candle-light dinner.','#c2410c','#7c2d12'],
+ ['Kashmir','Dec se Feb barf, Apr se Jun phool','Dal Lake mein shikara, houseboat mein raat, aur Gulmarg ki barf.','#2563eb','#1e3a8a'],
+ ['Andaman','Oct se May','Radhanagar beach pe sunset, saath mein scuba diving. Honeymoon ke liye perfect.','#0891b2','#155e75'],
+ ['Goa','Nov se Feb','Scooty pe ghoomna, beach shack pe khana, raat ko samundar ki awaaz.','#ea580c','#9a3412'],
+ ['Manali','Dec se Feb','Pehli barf saath mein. Haath mein haath, aur garam maggi.','#475569','#1e293b'],
+ ['Ladakh','Jun se Sep','Bike trip, Pangong lake. Is baar girenge nahi, promise.','#0284c7','#0c4a6e'],
+ ['Munnar aur Alleppey','Sep se Mar','Chai ke bagaan, phir backwaters ke houseboat mein ek raat.','#15803d','#14532d'],
+ ['Darjeeling','Mar se May, Oct se Nov','Toy train, aur Tiger Hill se Kanchenjunga pe sunrise.','#7c3aed','#4c1d95'],
+ ['Rishikesh','Sep se Nov, Feb se May','Shaam ki Ganga aarti saath mein, aur thodi si rafting.','#d97706','#92400e'],
+ ['Coorg','Oct se Mar','Coffee estates, dhundh wali subah, aur ek pyaari si homestay.','#4d7c0f','#365314'],
+ ['Meghalaya','Oct se Apr','Dawki ki shishe jaisi saaf nadi mein boat, aur Shillong ki thandi hawa.','#0d9488','#134e4a'],
+ ['Jaipur','Oct se Mar','Nahargarh fort se city ka sunset, aur traditional outfit mein photoshoot.','#db2777','#831843']];
+const picked=new Set(get('tt-places',[]));
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('places').innerHTML=P.map(([n,w,d,a,b],i)=>`<article class="pl" style="--c1:${a};--c2:${b}"><button class="pick" data-i="${i}" aria-pressed="${picked.has(i)}" aria-label="${esc(n)} pakka">&#9829;</button><h3>${esc(n)}</h3><div class="when">Best time: ${esc(w)}</div><p>${esc(d)}</p></article>`).join('');
+const tally=()=>{$('tally').textContent=picked.size?`${picked.size} jagah pakki ho gayi. Ab bas ticket book karni hai.`:'Abhi tak 0 jagah pakki hui hain.'};tally();
+$('places').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const i=+b.dataset.i;
+  picked.has(i)?picked.delete(i):picked.add(i);b.setAttribute('aria-pressed',picked.has(i));put('tt-places',[...picked]);tally();if(picked.has(i))burst(25)});
+
+$('again').addEventListener('click',()=>burst(160));
+const deed=document.querySelector('.deed');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){deed.classList.add('seen');io.disconnect()}},{threshold:.55});io.observe(deed.querySelector('.signs'))}
+}
+</script>
+</body>
+</html>
